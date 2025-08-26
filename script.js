@@ -11,8 +11,13 @@
 */
 
 (function () {
-  // 1) Replace this with your real Amplitude API key
-  const AMPLITUDE_API_KEY = '7450c866fa53645b493f3b207dfea485'; // <- TODO: paste your key here
+  // 1) Read Amplitude API key from local config (./config.local.js)
+  const AMPLITUDE_API_KEY = window.__AMPLITUDE_API_KEY || 'ENTER YOUR API KEY HERE'; // <<<TO DO ENTER API KEY HERE
+
+  if (!AMPLITUDE_API_KEY) {
+    console.error('[Amplitude Demo] Missing AMPLITUDE_API_KEY. Ensure config.local.js is present and loaded before script.js');
+    return;
+  }
 
   // 2) Basic defensive check to ensure the SDK loaded from the CDN
   if (typeof window.amplitude === 'undefined' || !window.amplitude.init) {

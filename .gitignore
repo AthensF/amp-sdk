@@ -1,0 +1,11 @@
+# Local-only config
+config.local.js
+
+# Node
+node_modules/
+.npmrc
+npm-debug.log*
+yarn-error.log
+
+# OS
+.DS_Store
